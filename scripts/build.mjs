@@ -133,109 +133,6 @@ const TASKS = [
   { text: "Browse through my own web proxy", q: "web proxy" },
 ];
 
-/** Chrome Web Store figures for Watchbear, checked by hand because the store has no public API. */
-const WATCHBEAR = { rating: "4.8", ratings: 59, store: "https://chromewebstore.google.com/detail/watchbear-watch-together/ldegfikaldilbcpgmiopdnnhpkpcnepn" };
-
-const releases = (repo) => `https://github.com/${OWNER}/${repo}/releases/latest`;
-
-/**
- * Product tiles, in page order: the first six run full width, the rest pair up in a grid.
- * Media is a 1280x800 file in public/hero/ named after the repo, or the repo's social card when `card` is set.
- */
-const SHOWCASE = [
-  {
-    repo: "watchbear",
-    name: "Watchbear",
-    line: "Watch YouTube with friends, in sync.",
-    note: `Rated ${WATCHBEAR.rating} out of 5 by ${WATCHBEAR.ratings} people on the Chrome Web Store.`,
-    go: ["Add to Chrome", WATCHBEAR.store],
-    alt: "The Watchbear popup next to a watch party invite page",
-  },
-  {
-    repo: "avora-screen-recorder",
-    name: "Avora Screen Recorder",
-    line: "Records your Mac screen and zooms in where you click.",
-    note: "Free and open source, built with Swift.",
-    go: ["Download", releases("avora-screen-recorder")],
-    alt: "Avora's page with a recorded app window zoomed in",
-  },
-  {
-    repo: "claude-code-vps",
-    name: "claude-code-vps",
-    line: "Run Claude Code on your own Ubuntu server.",
-    note: "One command sets up KDE Plasma over RDP, hardened SSH and Docker.",
-    card: true,
-    alt: "claude-code-vps with its one-line install command",
-  },
-  {
-    repo: "keycream",
-    name: "KeyCream",
-    line: "Makes your Mac keyboard sound mechanical.",
-    note: "Seven sound packs recorded from real keyboards.",
-    go: ["Download", releases("keycream")],
-    alt: "The KeyCream app icon",
-  },
-  {
-    repo: "explain-to-customer",
-    name: "explain-to-customer",
-    line: "Turns a code change into a short video your client understands.",
-    note: "A Claude Code skill. This video is its demo.",
-    video: true,
-    alt: "An explainer video made by explain-to-customer",
-  },
-  {
-    repo: "shotscreen",
-    name: "Shotscreen",
-    line: "Takes clean website screenshots on your Mac.",
-    note: "Viewport presets, full-page capture and dark mode.",
-    go: ["Download", releases("shotscreen")],
-    alt: "Shotscreen framing a web page with its capture bar",
-  },
-  { repo: "claudegrid", name: "claudegrid", line: "A grid of Claude Code agents in one terminal.", alt: "claudegrid's launcher with four agent panes" },
-  { repo: "haltos", name: "HaltOS", line: "A desktop for Claude Code on your VPS.", video: true, alt: "The HaltOS boot screen" },
-  { repo: "supadomain", name: "Supadomain", line: "Warns you on Slack before a domain expires.", alt: "The Supadomain dashboard with expiring domains" },
-  { repo: "girici-web-proxy", name: "Girici", line: "Browse any site through your own server.", alt: "Girici's start page with a URL field" },
-];
-const FEATURED = 6;
-
-/** Apple-style text link chevron, drawn so no glyph stands in for an icon. */
-const chevron = `<svg class="chev" viewBox="0 0 8 14" aria-hidden="true"><path d="M1.5 1.5 6.5 7l-5 5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-
-function tiles(all) {
-  const byName = new Map(all.map((r) => [r.name, r]));
-  const tile = (s, i) => {
-    const r = byName.get(s.repo);
-    const site = r ? (r.home ?? (r.homepage || r.html_url)) : `https://github.com/${OWNER}/${s.repo}`;
-    const [goText, goUrl] = s.go ?? ["View on GitHub", `https://github.com/${OWNER}/${s.repo}`];
-    const stars = r?.stargazers_count >= 10 ? `${r.stargazers_count} stars on GitHub.` : "";
-    const note = [s.note, stars].filter(Boolean).join(" ");
-    const big = i < FEATURED;
-    const lazy = i > 0 ? ' loading="lazy"' : ' fetchpriority="high"';
-    const media = s.video
-      ? `<video src="/hero/${s.repo}.mp4" poster="/hero/${s.repo}.webp" muted loop playsinline preload="none" width="1280" height="800" aria-label="${esc(s.alt)}"></video>`
-      : s.card && r?.card
-        ? `<img src="${r.card}" alt="${esc(s.alt)}" width="1200" height="630"${lazy} decoding="async">`
-        : `<img src="/hero/${s.card ? "haltos" : s.repo}.webp" alt="${esc(s.alt)}" width="1280" height="800"${lazy} decoding="async">`;
-    const tone = big ? (i % 2 ? "light" : "dark") : [0, 3].includes(i - FEATURED) ? "light" : "dark";
-    const Tag = big ? "h2" : "h3";
-    return `<section class="tile ${big ? "tile-big" : "tile-small"} ${tone}" aria-labelledby="t-${s.repo}">
-<div class="tile-copy">
-<${Tag} id="t-${s.repo}">${esc(s.name)}</${Tag}>
-<p class="tagline">${esc(s.line)}</p>
-<p class="links"><a href="${esc(site)}">Learn more<span class="sr-only"> about ${esc(s.name)}</span>${chevron}</a><a href="${esc(goUrl)}">${esc(goText)}<span class="sr-only"> ${esc(s.name)}</span>${chevron}</a></p>
-${note ? `<p class="note">${esc(note)}</p>` : ""}
-</div>
-<div class="tile-media">${media}</div>
-</section>`;
-  };
-  const shown = SHOWCASE.map(tile);
-  return `<div class="tiles">${shown.slice(0, FEATURED).join("\n")}</div>
-<section class="grid-wrap" aria-labelledby="more-title">
-<h2 id="more-title" class="sr-only">More products</h2>
-<div class="grid">${shown.slice(FEATURED).join("\n")}</div>
-</section>`;
-}
-
 function shelvesOf(r) {
   const topics = new Set(r.topics ?? []);
   return SHELVES.filter((s) => s.topics.some((t) => topics.has(t))).map((s) => s.id);
@@ -314,17 +211,11 @@ const topbar = `<header class="bar">
 function footer(all) {
   const col = (title, links) => `<div class="foot-col"><h2>${title}</h2><ul>${links.map(([t, u]) => `<li><a href="${esc(u)}">${esc(t)}</a></li>`).join("")}</ul></div>`;
   const shelves = SHELVES.filter((s) => all.some((r) => shelvesOf(r).includes(s.id))).map((s) => [s.name, `/?shelf=${s.id}#all`]);
-  const byName = new Map(all.map((r) => [r.name, r]));
-  const featured = SHOWCASE.slice(0, FEATURED).map((s) => {
-    const r = byName.get(s.repo);
-    return [s.name, r ? (r.home ?? (r.homepage || r.html_url)) : `https://github.com/${OWNER}/${s.repo}`];
-  });
   return `<footer class="foot">
 <div class="foot-in">
 <p class="foot-lede">This page and its sitemap are rebuilt from the GitHub API every Monday and on every change.</p>
 <nav class="foot-cols" aria-label="Footer">
 ${col("Projects by shelf", [["All projects", "/#all"], ...shelves])}
-${col("Featured", featured)}
 ${col("Halit Sever", [
   ["halit.org", "https://www.halit.org/"],
   ["GitHub", `https://github.com/${OWNER}`],
@@ -424,7 +315,6 @@ ${topbar}
 <p class="intro-line">Everyday problems, turned into apps and tools you can use today.</p>
 <p class="intro-proof">${all.length} open source projects with ${stars.toLocaleString("en")} stars on <a href="https://github.com/${OWNER}">GitHub</a>.</p>
 </section>
-${tiles(all)}
 <section class="finder" id="all" aria-labelledby="all-title">
 <div class="finder-head">
 <h2 id="all-title">All ${all.length} projects.</h2>
