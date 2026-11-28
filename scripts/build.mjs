@@ -136,59 +136,103 @@ const TASKS = [
 /** Chrome Web Store figures for Watchbear, checked by hand because the store has no public API. */
 const WATCHBEAR = { rating: "4.8", ratings: 59, store: "https://chromewebstore.google.com/detail/watchbear-watch-together/ldegfikaldilbcpgmiopdnnhpkpcnepn" };
 
-/** The hero screen, in 3x3 reading order. Media lives in public/hero/ at 1280x800 so a zoomed tile fills the screen exactly. */
+const releases = (repo) => `https://github.com/${OWNER}/${repo}/releases/latest`;
+
+/**
+ * Product tiles, in page order: the first six run full width, the rest pair up in a grid.
+ * Media is a 1280x800 file in public/hero/ named after the repo, or the repo's social card when `card` is set.
+ */
 const SHOWCASE = [
-  { repo: "claudegrid", name: "claudegrid", line: "Opens a grid of Claude Code agents in one terminal window.", fact: "A prompt, model and worktree for each pane, on Linux and macOS." },
-  { repo: "explain-to-customer", name: "explain-to-customer", line: "Turns a code change into a short video your client understands.", fact: "A Claude Code skill. The video on this screen is its demo.", video: true },
-  { repo: "supadomain", name: "Supadomain", line: "Warns you on Slack before a domain expires.", fact: "Self-hosted. It reads expiry dates over RDAP." },
-  { repo: "girici-web-proxy", name: "Girici", line: "Lets you browse any site through a proxy on your own server.", fact: "Self-hosted from a Docker image." },
-  { repo: "watchbear", name: "Watchbear", line: "Lets you watch YouTube with friends in sync, with live chat and reactions.", fact: `Rated ${WATCHBEAR.rating} out of 5 by ${WATCHBEAR.ratings} people on the Chrome Web Store.` },
-  { repo: "haltos", name: "HaltOS", line: "Turns an Ubuntu VPS into a desktop for Claude Code.", fact: "One command installs it. You reach it over RDP.", video: true },
-  { repo: "keycream", name: "KeyCream", line: "Makes your Mac keyboard sound mechanical.", fact: "Seven sound packs recorded from real keyboards." },
-  { repo: "avora-screen-recorder", name: "Avora", line: "Records your Mac screen and zooms in where you click.", fact: "Free and open source, built with Swift. This screen moves the same way." },
-  { repo: "shotscreen", name: "Shotscreen", line: "Takes clean website screenshots on your Mac.", fact: "Viewport presets, full-page capture and dark mode." },
+  {
+    repo: "watchbear",
+    name: "Watchbear",
+    line: "Watch YouTube with friends, in sync.",
+    note: `Rated ${WATCHBEAR.rating} out of 5 by ${WATCHBEAR.ratings} people on the Chrome Web Store.`,
+    go: ["Add to Chrome", WATCHBEAR.store],
+    alt: "The Watchbear popup next to a watch party invite page",
+  },
+  {
+    repo: "avora-screen-recorder",
+    name: "Avora Screen Recorder",
+    line: "Records your Mac screen and zooms in where you click.",
+    note: "Free and open source, built with Swift.",
+    go: ["Download", releases("avora-screen-recorder")],
+    alt: "Avora's page with a recorded app window zoomed in",
+  },
+  {
+    repo: "claude-code-vps",
+    name: "claude-code-vps",
+    line: "Run Claude Code on your own Ubuntu server.",
+    note: "One command sets up KDE Plasma over RDP, hardened SSH and Docker.",
+    card: true,
+    alt: "claude-code-vps with its one-line install command",
+  },
+  {
+    repo: "keycream",
+    name: "KeyCream",
+    line: "Makes your Mac keyboard sound mechanical.",
+    note: "Seven sound packs recorded from real keyboards.",
+    go: ["Download", releases("keycream")],
+    alt: "The KeyCream app icon",
+  },
+  {
+    repo: "explain-to-customer",
+    name: "explain-to-customer",
+    line: "Turns a code change into a short video your client understands.",
+    note: "A Claude Code skill. This video is its demo.",
+    video: true,
+    alt: "An explainer video made by explain-to-customer",
+  },
+  {
+    repo: "shotscreen",
+    name: "Shotscreen",
+    line: "Takes clean website screenshots on your Mac.",
+    note: "Viewport presets, full-page capture and dark mode.",
+    go: ["Download", releases("shotscreen")],
+    alt: "Shotscreen framing a web page with its capture bar",
+  },
+  { repo: "claudegrid", name: "claudegrid", line: "A grid of Claude Code agents in one terminal.", alt: "claudegrid's launcher with four agent panes" },
+  { repo: "haltos", name: "HaltOS", line: "A desktop for Claude Code on your VPS.", video: true, alt: "The HaltOS boot screen" },
+  { repo: "supadomain", name: "Supadomain", line: "Warns you on Slack before a domain expires.", alt: "The Supadomain dashboard with expiring domains" },
+  { repo: "girici-web-proxy", name: "Girici", line: "Browse any site through your own server.", alt: "Girici's start page with a URL field" },
 ];
+const FEATURED = 6;
 
-/** Tour order: Watchbear in the middle first, then around the screen. */
-const TOUR = [4, 1, 7, 5, 0, 3, 2, 8, 6];
+/** Apple-style text link chevron, drawn so no glyph stands in for an icon. */
+const chevron = `<svg class="chev" viewBox="0 0 8 14" aria-hidden="true"><path d="M1.5 1.5 6.5 7l-5 5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
-function camera(all, stars) {
+function tiles(all) {
   const byName = new Map(all.map((r) => [r.name, r]));
-  const shows = SHOWCASE.map((s) => {
+  const tile = (s, i) => {
     const r = byName.get(s.repo);
-    const url = r ? (r.home ?? (r.homepage || r.html_url)) : `https://github.com/${OWNER}/${s.repo}`;
-    const starLine = r?.stargazers_count >= 10 ? ` ${r.stargazers_count} stars on GitHub.` : "";
-    return { ...s, url, fact: s.fact + starLine };
-  });
-  const avora = shows.find((s) => s.repo === "avora-screen-recorder");
-  const media = (s, i) =>
-    s.video
-      ? `<video src="/hero/${s.repo}.mp4" poster="/hero/${s.repo}.webp" muted loop playsinline preload="none" aria-hidden="true"></video>`
-      : `<img src="/hero/${s.repo}.webp" alt="" width="1280" height="800" decoding="async"${i === 4 ? ' fetchpriority="high"' : ""}>`;
-  const tiles = shows.map((s, i) => `<a class="cam-tile" href="${esc(s.url)}" data-i="${i}" aria-label="${esc(s.name)}">${media(s, i)}</a>`).join("");
-  const now = shows
-    .map((s, i) => `<div class="cam-show" data-i="${i}" hidden><p class="cam-name">${esc(s.name)}</p><p class="cam-line">${esc(s.line)}</p><p class="cam-fact">${esc(s.fact)}</p><a class="cam-go" href="${esc(s.url)}">Open ${esc(s.name)}</a></div>`)
-    .join("");
-  return `<section class="cam" aria-labelledby="cam-title" data-tour="${TOUR.join(",")}">
-<div class="cam-intro">
-<h1 id="cam-title"><a href="https://www.halit.org/">Halit Sever</a> turns everyday problems into products you can use today.</h1>
-<p class="cam-proof">${all.length} open source projects with ${stars.toLocaleString("en")} stars on GitHub. <a href="https://watchbear.net/">Watchbear</a>, his watch-together extension, is rated ${WATCHBEAR.rating} out of 5 by ${WATCHBEAR.ratings} people on the <a href="${WATCHBEAR.store}">Chrome Web Store</a>.</p>
+    const site = r ? (r.home ?? (r.homepage || r.html_url)) : `https://github.com/${OWNER}/${s.repo}`;
+    const [goText, goUrl] = s.go ?? ["View on GitHub", `https://github.com/${OWNER}/${s.repo}`];
+    const stars = r?.stargazers_count >= 10 ? `${r.stargazers_count} stars on GitHub.` : "";
+    const note = [s.note, stars].filter(Boolean).join(" ");
+    const big = i < FEATURED;
+    const lazy = i > 0 ? ' loading="lazy"' : ' fetchpriority="high"';
+    const media = s.video
+      ? `<video src="/hero/${s.repo}.mp4" poster="/hero/${s.repo}.webp" muted loop playsinline preload="none" width="1280" height="800" aria-label="${esc(s.alt)}"></video>`
+      : s.card && r?.card
+        ? `<img src="${r.card}" alt="${esc(s.alt)}" width="1200" height="630"${lazy} decoding="async">`
+        : `<img src="/hero/${s.card ? "haltos" : s.repo}.webp" alt="${esc(s.alt)}" width="1280" height="800"${lazy} decoding="async">`;
+    const tone = big ? (i % 2 ? "light" : "dark") : [0, 3].includes(i - FEATURED) ? "light" : "dark";
+    const Tag = big ? "h2" : "h3";
+    return `<section class="tile ${big ? "tile-big" : "tile-small"} ${tone}" aria-labelledby="t-${s.repo}">
+<div class="tile-copy">
+<${Tag} id="t-${s.repo}">${esc(s.name)}</${Tag}>
+<p class="tagline">${esc(s.line)}</p>
+<p class="links"><a href="${esc(site)}">Learn more<span class="sr-only"> about ${esc(s.name)}</span>${chevron}</a><a href="${esc(goUrl)}">${esc(goText)}<span class="sr-only"> ${esc(s.name)}</span>${chevron}</a></p>
+${note ? `<p class="note">${esc(note)}</p>` : ""}
 </div>
-<div class="cam-stage">
-<div class="cam-screen">
-<div class="cam-sheet">${tiles}</div>
-<span class="cam-ring" aria-hidden="true"></span>
-<svg class="cam-cursor" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.5 19.5 12l-6.6 1.5L9.4 20z" fill="#fff" stroke="#07080b" stroke-width="1.4" stroke-linejoin="round"/></svg>
-</div>
-<div class="cam-bar">
-<p>This screen moves like an <a href="${esc(avora.url)}">Avora</a> recording: it zooms in where the cursor clicks.</p>
-<button type="button" class="cam-play" hidden><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3h3v10H4zM9 3h3v10H9z"/></svg><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11L13.5 8z"/></svg><span>Pause tour</span></button>
-</div>
-</div>
-<div class="cam-now">
-<p class="cam-hint" data-i="-1">Nine of his products are on this screen. Pick one to zoom in, pick it again to zoom out.</p>
-${now}
-</div>
+<div class="tile-media">${media}</div>
+</section>`;
+  };
+  const shown = SHOWCASE.map(tile);
+  return `<div class="tiles">${shown.slice(0, FEATURED).join("\n")}</div>
+<section class="grid-wrap" aria-labelledby="more-title">
+<h2 id="more-title" class="sr-only">More products</h2>
+<div class="grid">${shown.slice(FEATURED).join("\n")}</div>
 </section>`;
 }
 
@@ -222,11 +266,9 @@ function initials(name) {
 function card(r, i) {
   const url = r.home ?? (r.homepage || r.html_url);
   const where = r.home ? null : r.homepage ? new URL(r.homepage).hostname : "GitHub";
-  const meta = [r.language, r.stargazers_count ? `${r.stargazers_count} ${r.stargazers_count === 1 ? "star" : "stars"}` : null, where && `on ${where}`]
-    .filter(Boolean)
-    .join(", ");
+  const meta = [r.language, r.stargazers_count ? `${r.stargazers_count} ${r.stargazers_count === 1 ? "star" : "stars"}` : null, where && `on ${where}`].filter(Boolean).join(", ");
   const art = r.card
-    ? `<img src="${r.card}" alt="" width="1280" height="640" loading="${i < 6 ? "eager" : "lazy"}" decoding="async">`
+    ? `<img src="${r.card}" alt="" width="1280" height="640" loading="lazy" decoding="async">`
     : `<span class="blank" aria-hidden="true">${esc(initials(r.name))}</span>`;
   return `<li class="card" data-search="${esc(searchText(r))}" data-shelves="${shelvesOf(r).join(" ")}" style="view-transition-name:p-${esc(r.name)}">
 <a href="${esc(url)}"><span class="art">${art}</span><span class="text"><span class="name">${esc(r.name)}</span><span class="desc">${esc(r.description)}</span>${meta ? `<span class="meta">${esc(meta)}</span>` : ""}</span></a></li>`;
@@ -241,7 +283,7 @@ function head({ title, description, path }) {
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="theme-color" content="#07080b">
+<meta name="theme-color" content="#fbfbfd">
 <meta property="og:type" content="website">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
@@ -252,7 +294,7 @@ function head({ title, description, path }) {
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Geist:wght@400..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap">
 <link rel="stylesheet" href="/site.css">
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "dd7e54d3f48841c187d72d9dbb92a6b6"}'></script>`;
 }
@@ -263,9 +305,41 @@ const signature = (await readFile(new URL("../public/signature.svg", import.meta
   .replace('<svg xmlns="http://www.w3.org/2000/svg"', '<svg class="signature" aria-hidden="true"');
 
 const topbar = `<header class="bar">
+<div class="bar-in">
 <a class="brand" href="/" aria-label="Halit Sever Projects">${signature}<span>Projects</span></a>
-<nav><a class="home" href="https://www.halit.org/">halit.org</a><a href="https://github.com/${OWNER}">GitHub</a><a href="/sitemap.html">Sitemap</a></nav>
+<nav aria-label="Site"><a class="wide" href="/#all">All projects</a><a href="https://www.halit.org/">halit.org</a><a href="https://github.com/${OWNER}">GitHub</a><a href="/sitemap.html">Sitemap</a></nav>
+</div>
 </header>`;
+
+function footer(all) {
+  const col = (title, links) => `<div class="foot-col"><h2>${title}</h2><ul>${links.map(([t, u]) => `<li><a href="${esc(u)}">${esc(t)}</a></li>`).join("")}</ul></div>`;
+  const shelves = SHELVES.filter((s) => all.some((r) => shelvesOf(r).includes(s.id))).map((s) => [s.name, `/?shelf=${s.id}#all`]);
+  const byName = new Map(all.map((r) => [r.name, r]));
+  const featured = SHOWCASE.slice(0, FEATURED).map((s) => {
+    const r = byName.get(s.repo);
+    return [s.name, r ? (r.home ?? (r.homepage || r.html_url)) : `https://github.com/${OWNER}/${s.repo}`];
+  });
+  return `<footer class="foot">
+<div class="foot-in">
+<p class="foot-lede">This page and its sitemap are rebuilt from the GitHub API every Monday and on every change.</p>
+<nav class="foot-cols" aria-label="Footer">
+${col("Projects by shelf", [["All projects", "/#all"], ...shelves])}
+${col("Featured", featured)}
+${col("Halit Sever", [
+  ["halit.org", "https://www.halit.org/"],
+  ["GitHub", `https://github.com/${OWNER}`],
+  ["All repositories", `https://github.com/${OWNER}?tab=repositories`],
+])}
+${col("Sitemap", [
+  ["Every page", "/sitemap.html"],
+  ["sitemap.xml", "/sitemap.xml"],
+  ["llms.txt", "/llms.txt"],
+])}
+</nav>
+<p class="foot-legal">Copyright &copy; ${new Date().getFullYear()} Halit Sever.</p>
+</div>
+</footer>`;
+}
 
 /** Page paths read better than full URLs once the project is named above them. */
 function pagePath(url, home) {
@@ -296,13 +370,14 @@ ${topbar}
 <h1>Sitemap</h1>
 <p>${total} pages across ${sites.length} project sites, grouped by project. Search engines read the same list from <a href="/sitemap.xml">sitemap.xml</a>.</p>
 </section>
+<h2 class="sr-only">Project sites</h2>
 <ol class="map">${sites.map(block).join("")}</ol>
 <section class="rest">
 <h2>Repositories without a site here</h2>
 <ul class="pages cols">${others.map((r) => `<li><a href="${esc(r.homepage || r.html_url)}">${esc(r.name)}</a></li>`).join("")}</ul>
 </section>
 </main>
-<footer>Rebuilt from the GitHub API every Monday and on every change. Made by <a href="https://www.halit.org/">Halit Sever</a>.</footer>
+${footer([...sites, ...others])}
 </body>
 </html>
 `;
@@ -344,22 +419,31 @@ ${head({ title, description, path: "/" })}
 <body>
 ${topbar}
 <main class="home">
-${camera(all, stars)}
-<section class="finder">
+<section class="intro">
+<h1>Open source products by <a href="https://www.halit.org/">Halit Sever</a>.</h1>
+<p class="intro-line">Everyday problems, turned into apps and tools you can use today.</p>
+<p class="intro-proof">${all.length} open source projects with ${stars.toLocaleString("en")} stars on <a href="https://github.com/${OWNER}">GitHub</a>.</p>
+</section>
+${tiles(all)}
+<section class="finder" id="all" aria-labelledby="all-title">
+<div class="finder-head">
+<h2 id="all-title">All ${all.length} projects.</h2>
+<p>Search by what you need, or pick a shelf.</p>
+</div>
 <form class="ask" role="search" action="#cards">
-<label for="q">What do you need?</label>
+<label class="sr-only" for="q">What do you need?</label>
 <div class="field">
+<button type="submit" aria-label="Search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.75" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
 <input id="q" name="q" type="search" autocomplete="off" placeholder="Search ${all.length} projects" data-tasks='${esc(JSON.stringify(TASKS))}'>
-<button type="submit">Search</button>
 </div>
 <div class="chips" role="group" aria-label="Filter by shelf">${chips}</div>
 <p class="status" role="status" aria-live="polite"></p>
 </form>
-</section>
 <ol class="cards" id="cards">${all.map((r, i) => card(r, i)).join("")}</ol>
 <p class="empty" hidden>Nothing matches that yet. Try a shorter word, or <a href="https://github.com/${OWNER}?tab=repositories">browse every repository on GitHub</a>.</p>
+</section>
 </main>
-<footer>This page and its sitemap are rebuilt from the GitHub API every Monday and on every change. Made by <a href="https://www.halit.org/">Halit Sever</a>.</footer>
+${footer(all)}
 </body>
 </html>
 `;
