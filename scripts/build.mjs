@@ -196,7 +196,7 @@ function head({ title, description, path }) {
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "dd7e54d3f48841c187d72d9dbb92a6b6"}'></script>`;
 }
 
-/** The signature is Mr De Haviland outlined to paths, so the header loads no script font. */
+/** The signature is La Belle Aurore outlined to one path per letter, so the header loads no script font. */
 const signature = (await readFile(new URL("../public/signature.svg", import.meta.url), "utf8"))
   .trim()
   .replace('<svg xmlns="http://www.w3.org/2000/svg"', '<svg class="signature" aria-hidden="true"');

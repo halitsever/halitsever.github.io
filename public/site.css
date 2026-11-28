@@ -119,6 +119,33 @@ ol {
   aspect-ratio: 261.3 / 61.5;
 }
 
+/* hover or keyboard focus writes the name out one letter at a time; at rest it is static */
+@media (prefers-reduced-motion: no-preference) {
+  .brand:hover .signature path,
+  .brand:focus-visible .signature path {
+    stroke-dasharray: 1;
+    animation: sig-write 0.5s calc(var(--i) * 90ms) cubic-bezier(0.4, 0, 0.2, 1) both;
+  }
+}
+
+@keyframes sig-write {
+  0% {
+    stroke-dashoffset: 1;
+    stroke-width: 2;
+    fill-opacity: 0;
+  }
+  65% {
+    stroke-dashoffset: 0;
+    stroke-width: 2;
+    fill-opacity: 0;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    stroke-width: 0.6;
+    fill-opacity: 1;
+  }
+}
+
 /* lifted by the signature's descender depth so the label sits on its baseline */
 .brand span {
   margin-bottom: calc(var(--sig) * 6.1 / 61.5 - 2px);
