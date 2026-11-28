@@ -55,11 +55,13 @@
     for (const chip of chips) chip.setAttribute("aria-pressed", String(chip.dataset.shelf === id));
   }
 
-  chips.forEach((chip) => chip.addEventListener("click", () => {
-    if (timer) stopTyping();
-    setShelf(chip.dataset.shelf);
-    update();
-  }));
+  chips.forEach((chip) =>
+    chip.addEventListener("click", () => {
+      if (timer) stopTyping();
+      setShelf(chip.dataset.shelf);
+      update();
+    }),
+  );
   input.addEventListener("input", update);
   /** Search fills in the task on screen when the field is empty, then brings the matches into view. */
   input.form.addEventListener("submit", (e) => {
@@ -132,127 +134,38 @@
   else typeTasks();
 })();
 
-/** Hero screen: a cursor tours nine products and the camera zooms where it clicks, until the visitor takes over. */
+/** Product tiles: ones below the first screen fade in once, and videos only play while they are on screen. */
 (() => {
-  const cam = document.querySelector(".cam");
-  if (!cam) return;
-  const sheet = cam.querySelector(".cam-sheet");
-  const tiles = [...cam.querySelectorAll(".cam-tile")];
-  const shows = [...cam.querySelectorAll(".cam-now [data-i]")];
-  const now = cam.querySelector(".cam-now");
-  const cursor = cam.querySelector(".cam-cursor");
-  const ring = cam.querySelector(".cam-ring");
-  const play = cam.querySelector(".cam-play");
-  const label = play.querySelector("span");
-  const videos = [...cam.querySelectorAll("video")];
-  const tour = cam.dataset.tour.split(",").map(Number);
+  const tiles = [...document.querySelectorAll(".tile")];
+  if (!tiles.length || !("IntersectionObserver" in window)) return;
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  let zoomed = -1;
-  let step = 0;
-  let run = 0;
-  let touring = false;
-  let wanted = !still;
-  let inView = true;
-
-  function caption(i) {
-    for (const s of shows) s.hidden = Number(s.dataset.i) !== i;
+  if (!still) {
+    const later = tiles.filter((t) => t.getBoundingClientRect().top > innerHeight * 0.9);
+    for (const t of later) t.classList.add("wait");
+    const reveal = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          e.target.classList.add("in");
+          reveal.unobserve(e.target);
+        }
+      },
+      { rootMargin: "0px 0px -12% 0px" },
+    );
+    for (const t of later) reveal.observe(t);
   }
 
-  function zoom(i) {
-    zoomed = i;
-    cam.classList.toggle("is-zoomed", i >= 0);
-    if (i < 0) return;
-    sheet.style.setProperty("--c", i % 3);
-    sheet.style.setProperty("--r", Math.floor(i / 3));
-    caption(i);
-  }
-
-  function aim(el, i) {
-    el.style.left = `${(((i % 3) + 0.5) / 3) * 100}%`;
-    el.style.top = `${((Math.floor(i / 3) + 0.5) / 3) * 100}%`;
-  }
-
-  /** Each tour gets an id, so a wait from a stopped tour never resumes it. */
-  const wait = (ms, id) => new Promise((ok, stop) => setTimeout(() => (id === run ? ok() : stop()), ms));
-
-  async function start() {
-    if (touring || !wanted || !inView || document.hidden) return;
-    touring = true;
-    const id = ++run;
-    now.removeAttribute("aria-live");
-    cursor.classList.add("on");
-    try {
-      if (zoomed >= 0) {
-        zoom(-1);
-        await wait(1300, id);
+  const videos = [...document.querySelectorAll(".tile video")];
+  if (still) return;
+  const player = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) {
+        if (e.isIntersecting) e.target.play().catch(() => {});
+        else e.target.pause();
       }
-      // the full screen holds for a moment first, so the visitor sees all nine before the camera moves
-      if (step === 0) await wait(1400, id);
-      for (;;) {
-        const i = tour[step++ % tour.length];
-        aim(cursor, i);
-        await wait(1100, id);
-        cursor.classList.add("down");
-        aim(ring, i);
-        ring.classList.remove("go");
-        void ring.offsetWidth;
-        ring.classList.add("go");
-        await wait(180, id);
-        cursor.classList.remove("down");
-        zoom(i);
-        cursor.style.left = "58%";
-        cursor.style.top = "64%";
-        await wait(4800, id);
-        zoom(-1);
-        await wait(1500, id);
-      }
-    } catch {
-      /* a newer tour or a stop took over */
-    }
-  }
-
-  function halt() {
-    run++;
-    touring = false;
-    cursor.classList.remove("on", "down");
-  }
-
-  function setWanted(on) {
-    wanted = on;
-    play.classList.toggle("paused", !on);
-    label.textContent = on ? "Pause tour" : "Play tour";
-    if (on) start();
-    else halt();
-  }
-
-  tiles.forEach((tile, i) => {
-    tile.addEventListener("click", (e) => {
-      e.preventDefault();
-      setWanted(false);
-      now.setAttribute("aria-live", "polite");
-      zoom(zoomed === i ? -1 : i);
-    });
-  });
-
-  cam.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && zoomed >= 0) zoom(-1);
-  });
-
-  play.hidden = false;
-  play.addEventListener("click", () => setWanted(!wanted));
-  if (still) setWanted(false);
-
-  /** Videos and the tour only run while the screen is on screen, so a scrolled-away hero costs nothing. */
-  new IntersectionObserver(([entry]) => {
-    inView = entry.isIntersecting;
-    for (const v of videos) {
-      if (inView && !still) v.play().catch(() => {});
-      else v.pause();
-    }
-    if (inView) start();
-    else halt();
-  }).observe(cam.querySelector(".cam-screen"));
-
-  document.addEventListener("visibilitychange", () => (document.hidden ? halt() : start()));
+    },
+    { threshold: 0.25 },
+  );
+  for (const v of videos) player.observe(v);
 })();
