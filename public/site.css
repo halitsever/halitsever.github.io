@@ -122,12 +122,12 @@ ol {
   display: block;
   height: var(--sig);
   width: auto;
-  aspect-ratio: 299.7 / 94.7;
+  aspect-ratio: 261.3 / 61.5;
 }
 
 /* lifted by the signature's descender depth so the label sits on its baseline */
 .brand span {
-  margin-bottom: calc(var(--sig) * 16 / 94.7 - 2px);
+  margin-bottom: calc(var(--sig) * 6.1 / 61.5 - 2px);
   color: var(--grey);
   font-size: 12px;
   line-height: 1;
