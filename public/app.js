@@ -134,38 +134,3 @@
   else typeTasks();
 })();
 
-/** Product tiles: ones below the first screen fade in once, and videos only play while they are on screen. */
-(() => {
-  const tiles = [...document.querySelectorAll(".tile")];
-  if (!tiles.length || !("IntersectionObserver" in window)) return;
-  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  if (!still) {
-    const later = tiles.filter((t) => t.getBoundingClientRect().top > innerHeight * 0.9);
-    for (const t of later) t.classList.add("wait");
-    const reveal = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) {
-          if (!e.isIntersecting) continue;
-          e.target.classList.add("in");
-          reveal.unobserve(e.target);
-        }
-      },
-      { rootMargin: "0px 0px -12% 0px" },
-    );
-    for (const t of later) reveal.observe(t);
-  }
-
-  const videos = [...document.querySelectorAll(".tile video")];
-  if (still) return;
-  const player = new IntersectionObserver(
-    (entries) => {
-      for (const e of entries) {
-        if (e.isIntersecting) e.target.play().catch(() => {});
-        else e.target.pause();
-      }
-    },
-    { threshold: 0.25 },
-  );
-  for (const v of videos) player.observe(v);
-})();

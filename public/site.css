@@ -1,4 +1,4 @@
-/* projects.halit.org: product tiles in a quiet light-and-dark rhythm, system type, one blue for links. */
+/* projects.halit.org: a light product layout, system type, one blue for links. */
 
 :root {
   --white: #fff;
@@ -9,12 +9,10 @@
   --grey-2: #86868b;
   --rule: #d2d2d7;
   --link: #0066cc;
-  --link-dark: #2997ff;
   --focus: #0071e3;
   --black: #000;
   --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, "Helvetica Neue", Helvetica, Arial, sans-serif;
   --tight: -0.015em;
-  --gap: 12px;
   color-scheme: light;
 }
 
@@ -68,10 +66,6 @@ ol {
   outline: 2px solid var(--focus);
   outline-offset: 2px;
   border-radius: 4px;
-}
-
-.dark :focus-visible {
-  outline-color: var(--link-dark);
 }
 
 .sr-only {
@@ -183,205 +177,6 @@ ol {
   font-size: 14px;
   line-height: 1.43;
   text-wrap: balance;
-}
-
-/* product tiles */
-.tiles {
-  display: grid;
-  gap: var(--gap);
-}
-
-.tile {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  overflow: hidden;
-  text-align: center;
-}
-
-.tile.light {
-  background: var(--mist);
-  color: var(--ink);
-}
-
-.tile.dark {
-  background: var(--black);
-  color: #f5f5f7;
-}
-
-.tile.dark a {
-  color: var(--link-dark);
-}
-
-.tile-copy {
-  padding: 0 22px;
-}
-
-.tile h2,
-.tile h3 {
-  font-weight: 600;
-  letter-spacing: var(--tight);
-  text-wrap: balance;
-}
-
-.tagline {
-  text-wrap: balance;
-}
-
-.links {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px 36px;
-}
-
-.links a {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3em;
-}
-
-.chev {
-  width: 0.42em;
-  height: 0.74em;
-  margin-top: 0.08em;
-}
-
-.note {
-  color: var(--grey);
-}
-
-.dark .note {
-  color: var(--grey-2);
-}
-
-/* the screenshot rises from the bottom edge of its tile, like a product photographed on a table */
-.tile-media {
-  width: 100%;
-}
-
-.tile-media img,
-.tile-media video {
-  width: 100%;
-  border-radius: 0;
-}
-
-.light .tile-media img,
-.light .tile-media video {
-  box-shadow: 0 -2px 40px rgba(0, 0, 0, 0.08);
-}
-
-.dark .tile-media img,
-.dark .tile-media video {
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08);
-}
-
-.tile-big {
-  padding-top: 56px;
-}
-
-.tile-big h2 {
-  font-size: 56px;
-  line-height: 1.07;
-}
-
-.tile-big .tagline {
-  margin-top: 6px;
-  font-size: 28px;
-  line-height: 1.14;
-  letter-spacing: 0.007em;
-}
-
-.tile-big .links {
-  margin-top: 18px;
-  font-size: 21px;
-  line-height: 1.38;
-}
-
-.tile-big .note {
-  margin-top: 14px;
-  font-size: 14px;
-}
-
-.tile-big .tile-media {
-  max-width: 780px;
-  margin-top: 44px;
-  padding: 0 22px;
-}
-
-.grid-wrap {
-  padding: var(--gap);
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--gap);
-}
-
-.tile-small {
-  padding-top: 52px;
-  border-radius: 18px;
-}
-
-.tile-small h3 {
-  font-size: 40px;
-  line-height: 1.1;
-}
-
-.tile-small .tagline {
-  margin-top: 6px;
-  font-size: 21px;
-  line-height: 1.19;
-}
-
-.tile-small .links {
-  margin-top: 14px;
-  font-size: 17px;
-  gap: 8px 28px;
-}
-
-.tile-small .note {
-  margin-top: 10px;
-  font-size: 14px;
-}
-
-.tile-small .tile-media {
-  margin-top: auto;
-  padding: 36px 40px 0;
-}
-
-/* calm entrance for tiles below the first screen; app.js marks them, so nothing hides without scripts */
-.wait .tile-copy,
-.wait .tile-media {
-  opacity: 0;
-  transition:
-    opacity 0.9s ease,
-    transform 1.1s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-
-.wait .tile-copy {
-  transform: translateY(16px);
-}
-
-.wait .tile-media {
-  transform: translateY(24px) scale(0.97);
-  transition-delay: 0.08s;
-}
-
-.wait.in .tile-copy,
-.wait.in .tile-media {
-  opacity: 1;
-  transform: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .wait .tile-copy,
-  .wait .tile-media {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
 }
 
 /* finder */
@@ -637,7 +432,7 @@ ol {
 
 .foot-cols {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
   padding: 22px 0 8px;
 }
@@ -766,37 +561,14 @@ ol {
 /* tablet */
 @media (max-width: 1068px) {
   .intro h1,
-  .tile-big h2,
   .lede h1 {
     font-size: 48px;
     line-height: 1.08;
   }
 
-  .tile-big .tagline,
   .intro-line {
     font-size: 24px;
     line-height: 1.17;
-  }
-
-  .tile-big .links {
-    font-size: 19px;
-  }
-
-  .tile-big .tile-media {
-    max-width: 680px;
-  }
-
-  .tile-small h3 {
-    font-size: 32px;
-    line-height: 1.13;
-  }
-
-  .tile-small .tagline {
-    font-size: 19px;
-  }
-
-  .tile-small .tile-media {
-    padding: 32px 28px 0;
   }
 
   .finder-head h2 {
@@ -828,51 +600,14 @@ ol {
   }
 
   .intro h1,
-  .tile-big h2,
   .lede h1 {
     font-size: 36px;
     line-height: 1.11;
   }
 
-  .tile-big .tagline,
   .intro-line {
     font-size: 21px;
     line-height: 1.19;
-  }
-
-  .tile-big {
-    padding-top: 44px;
-  }
-
-  .tile-big .links,
-  .tile-small .links {
-    font-size: 17px;
-    gap: 8px 24px;
-  }
-
-  .tile-big .tile-media {
-    margin-top: 32px;
-    padding: 0 16px;
-  }
-
-  .tile-copy {
-    padding: 0 16px;
-  }
-
-  .grid {
-    grid-template-columns: 1fr;
-  }
-
-  .tile-small {
-    padding-top: 40px;
-  }
-
-  .tile-small h3 {
-    font-size: 32px;
-  }
-
-  .tile-small .tile-media {
-    padding: 28px 20px 0;
   }
 
   .finder {
@@ -898,6 +633,11 @@ ol {
 
   .foot-cols {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* the shelf list is the longest column, so the two short ones stack beside it */
+  .foot-col:first-child {
+    grid-row: span 2;
   }
 
   .sitemap main {
