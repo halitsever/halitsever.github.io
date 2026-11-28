@@ -180,7 +180,8 @@ function head({ title, description, path }) {
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="theme-color" content="#fbfbfd">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
@@ -191,7 +192,7 @@ function head({ title, description, path }) {
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap">
 <link rel="stylesheet" href="/site.css">
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "dd7e54d3f48841c187d72d9dbb92a6b6"}'></script>`;
 }
@@ -204,7 +205,7 @@ const signature = (await readFile(new URL("../public/signature.svg", import.meta
 const topbar = `<header class="bar">
 <div class="bar-in">
 <a class="brand" href="/" aria-label="Halit Sever Projects">${signature}<span>Projects</span></a>
-<nav aria-label="Site"><a class="wide" href="/#all">All projects</a><a href="https://www.halit.org/">halit.org</a><a href="https://github.com/${OWNER}">GitHub</a><a href="/sitemap.html">Sitemap</a></nav>
+<nav aria-label="Site"><a class="wide" href="/#all">All projects</a><a href="https://www.halit.org/">halit.org</a><a href="https://github.com/${OWNER}">GitHub</a><a class="wide" href="/sitemap.html">Sitemap</a></nav>
 </div>
 </header>`;
 
@@ -213,7 +214,6 @@ function footer(all) {
   const shelves = SHELVES.filter((s) => all.some((r) => shelvesOf(r).includes(s.id))).map((s) => [s.name, `/?shelf=${s.id}#all`]);
   return `<footer class="foot">
 <div class="foot-in">
-<p class="foot-lede">This page and its sitemap are rebuilt from the GitHub API every Monday and on every change.</p>
 <nav class="foot-cols" aria-label="Footer">
 ${col("Projects by shelf", [["All projects", "/#all"], ...shelves])}
 ${col("Halit Sever", [
@@ -227,7 +227,7 @@ ${col("Sitemap", [
   ["llms.txt", "/llms.txt"],
 ])}
 </nav>
-<p class="foot-legal">Copyright &copy; ${new Date().getFullYear()} Halit Sever.</p>
+<div class="foot-base"><p>Copyright &copy; ${new Date().getFullYear()} Halit Sever.</p><p>Rebuilt from the GitHub API every Monday and on every change.</p></div>
 </div>
 </footer>`;
 }
@@ -313,11 +313,12 @@ ${topbar}
 <section class="intro">
 <h1>Open source products by <a href="https://www.halit.org/">Halit Sever</a>.</h1>
 <p class="intro-line">Everyday problems, turned into apps and tools you can use today.</p>
-<p class="intro-proof">${all.length} open source projects with ${stars.toLocaleString("en")} stars on <a href="https://github.com/${OWNER}">GitHub</a>.</p>
+<div class="intro-actions"><a class="btn btn-primary" href="#all">Browse projects</a><a class="btn btn-outline" href="https://github.com/${OWNER}">GitHub profile</a></div>
+<p class="intro-proof">${all.length} open source projects with ${stars.toLocaleString("en")} stars on GitHub.</p>
 </section>
 <section class="finder" id="all" aria-labelledby="all-title">
 <div class="finder-head">
-<h2 id="all-title">All ${all.length} projects.</h2>
+<h2 id="all-title">All ${all.length} projects</h2>
 <p>Search by what you need, or pick a shelf.</p>
 </div>
 <form class="ask" role="search" action="#cards">
@@ -325,6 +326,7 @@ ${topbar}
 <div class="field">
 <button type="submit" aria-label="Search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.75" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
 <input id="q" name="q" type="search" autocomplete="off" placeholder="Search ${all.length} projects" data-tasks='${esc(JSON.stringify(TASKS))}'>
+<kbd aria-hidden="true">/</kbd>
 </div>
 <div class="chips" role="group" aria-label="Filter by shelf">${chips}</div>
 <p class="status" role="status" aria-live="polite"></p>
