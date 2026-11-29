@@ -18,7 +18,7 @@ Root GitHub Pages site for projects.halit.org: an index of Halit Sever's open so
 <img src="https://halitsever-api.vercel.app/api/details"/>
 </p>
 
-- [**Project index**](https://projects.halit.org/) - every public project as a wall of its own social cards, with the five most starred fanned out at the top.
+- [**Project index**](https://projects.halit.org/) - every public project as a wall of its own social cards, searchable and grouped into shelves.
 - [**Sitemap page**](https://projects.halit.org/sitemap.html) - every page of every project site, grouped by project, for people and as internal links for crawlers.
 - [**Sitemap index**](https://projects.halit.org/sitemap.xml) - links each project site's own sitemap, and lists the home page of sites that have none.
 - [**robots.txt**](https://projects.halit.org/robots.txt) - crawlers only read robots.txt at the host root, so this one covers all project sites.
