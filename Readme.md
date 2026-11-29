@@ -1,5 +1,5 @@
 <p align="center" class="logo-section">
-<img src="public/logo.svg" height="80" width="80" alt="halitsever.github.io logo, a fanned hand of project cards"/>
+<img src="public/logo.svg" height="80" width="80" alt="hs monogram, the handwritten initials of Halit Sever"/>
 <br/>
 <img src="https://halitsever-api.vercel.app/api/repo-title?title=halitsever.github.io">
 
