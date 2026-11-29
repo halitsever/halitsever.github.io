@@ -140,8 +140,9 @@ ol {
   aspect-ratio: 261.3 / 61.5;
 }
 
-/* hover or keyboard focus writes the name out one letter at a time; at rest it is static */
+/* the first page of a session, hover and keyboard focus write the name out one letter at a time; at rest it is static */
 @media (prefers-reduced-motion: no-preference) {
+  .sig-intro .signature path,
   .brand:hover .signature path,
   .brand:focus-visible .signature path {
     stroke-dasharray: 1;

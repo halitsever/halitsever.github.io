@@ -171,6 +171,9 @@ function card(r, i) {
 <a href="${esc(url)}"><span class="art">${art}</span><span class="text"><span class="name">${esc(r.name)}</span><span class="desc">${esc(r.description)}</span>${meta ? `<span class="meta">${esc(meta)}</span>` : ""}</span></a></li>`;
 }
 
+/** Set before first paint so the letters start hidden; one intro per session, every page load when storage is blocked. */
+const INTRO = `(function(){try{if(matchMedia("(prefers-reduced-motion: reduce)").matches)return}catch(e){}try{if(sessionStorage.getItem("sig-intro"))return;sessionStorage.setItem("sig-intro","1")}catch(e){}var d=document.documentElement;d.classList.add("sig-intro");document.addEventListener("animationend",function f(e){if(e.target.matches&&e.target.matches(".signature path:last-child")){d.classList.remove("sig-intro");document.removeEventListener("animationend",f)}})})();`;
+
 function head({ title, description, path }) {
   return `<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -182,6 +185,7 @@ function head({ title, description, path }) {
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
+<script>${INTRO}</script>
 <meta property="og:type" content="website">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
