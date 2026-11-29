@@ -163,7 +163,7 @@ function initials(name) {
 function card(r, i) {
   const url = r.home ?? (r.homepage || r.html_url);
   const where = r.home ? null : r.homepage ? new URL(r.homepage).hostname : "GitHub";
-  const meta = [r.language, r.stargazers_count ? `${r.stargazers_count} ${r.stargazers_count === 1 ? "star" : "stars"}` : null, where && `on ${where}`].filter(Boolean).join(", ");
+  const meta = [r.language, where && `on ${where}`].filter(Boolean).join(", ");
   const art = r.card
     ? `<img src="${r.card}" alt="" width="1280" height="640" loading="lazy" decoding="async">`
     : `<span class="blank" aria-hidden="true">${esc(initials(r.name))}</span>`;
@@ -277,7 +277,7 @@ ${footer([...sites, ...others])}
 function indexHtml(sites, others) {
   const title = "Halit Sever: open source projects";
   const description = "Open source projects by Halit Sever: Node.js and TypeScript libraries, NestJS and Nuxt modules, macOS apps and Claude Code tooling.";
-  /** One list ordered by GitHub stars, whether or not a project has a site here. */
+  /** One list ordered by GitHub stars, whether or not a project has a site here. The count itself is never shown. */
   const all = [...sites, ...others].sort(byStars);
   const jsonLd = {
     "@context": "https://schema.org",
@@ -291,7 +291,6 @@ function indexHtml(sites, others) {
       itemListElement: all.map((r, i) => ({ "@type": "ListItem", position: i + 1, url: r.home ?? (r.homepage || r.html_url), name: r.name })),
     },
   };
-  const stars = all.reduce((n, r) => n + r.stargazers_count, 0);
   const counts = Object.fromEntries(SHELVES.map((s) => [s.id, all.filter((r) => shelvesOf(r).includes(s.id)).length]));
   const chips = [`<button type="button" class="chip" aria-pressed="true" data-shelf="">All <span>${all.length}</span></button>`]
     .concat(
@@ -314,7 +313,7 @@ ${topbar}
 <h1>Open source products by <a href="https://www.halit.org/">Halit Sever</a>.</h1>
 <p class="intro-line">Everyday problems, turned into apps and tools you can use today.</p>
 <div class="intro-actions"><a class="btn btn-primary" href="#all">Browse projects</a><a class="btn btn-outline" href="https://github.com/${OWNER}">GitHub profile</a></div>
-<p class="intro-proof">${all.length} open source projects with ${stars.toLocaleString("en")} stars on GitHub.</p>
+<p class="intro-proof">${all.length} open source projects.</p>
 </section>
 <section class="finder" id="all" aria-labelledby="all-title">
 <div class="finder-head">
