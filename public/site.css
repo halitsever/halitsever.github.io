@@ -13,6 +13,7 @@
   --primary-foreground: #fafafa;
   --hover-border: #a1a1aa;
   --radius: 0.5rem;
+  --radius-sm: 6px;
   --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
   --sans: Geist, Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   --wrap: 1200px;
@@ -201,7 +202,7 @@ ol {
   height: 40px;
   padding: 0 20px;
   border: 1px solid transparent;
-  border-radius: var(--radius);
+  border-radius: var(--radius-sm);
   font-size: 14px;
   font-weight: 500;
   white-space: nowrap;
