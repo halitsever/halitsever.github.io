@@ -104,6 +104,7 @@ ${others.map((r) => line(r, r.html_url)).join("\n")}
 
 - [GitHub profile](https://github.com/${OWNER})
 - [Personal site](https://www.halit.org/)
+- [Tools](https://tools.halit.org/): small browser tools by the same author
 `;
 }
 
@@ -222,6 +223,7 @@ function footer(all) {
 ${col("Projects by shelf", [["All projects", "/#all"], ...shelves])}
 ${col("Halit Sever", [
   ["halit.org", "https://www.halit.org/"],
+  ["Tools", "https://tools.halit.org/"],
   ["GitHub", `https://github.com/${OWNER}`],
   ["All repositories", `https://github.com/${OWNER}?tab=repositories`],
 ])}
