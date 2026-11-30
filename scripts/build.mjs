@@ -221,6 +221,12 @@ function footer(all) {
 <div class="foot-in">
 <nav class="foot-cols" aria-label="Footer">
 ${col("Projects by shelf", [["All projects", "/#all"], ...shelves])}
+${col("Tools and guides", [
+  ["UDF to PDF converter", "/uyap-pdf/udf-pdf-cevirme/"],
+  ["PDF to UDF converter", "/uyap-pdf/"],
+  ["JSON to Excel converter", "/vue3-json-to-excel/"],
+  ["Mac screenshot shortcuts", "/shotscreen/blog/mac-screenshot-shortcuts.html"],
+])}
 ${col("Halit Sever", [
   ["halit.org", "https://www.halit.org/"],
   ["Tools", "https://tools.halit.org/"],
