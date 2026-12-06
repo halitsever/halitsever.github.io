@@ -38,10 +38,7 @@
     }
     empty.hidden = shown > 0;
     status.textContent = words.length || shelf ? `${shown} of ${cards.length} projects` : "";
-    /** Other parameters, such as `?glass=on`, stay in the URL. */
-    const params = new URLSearchParams(location.search);
-    params.delete("q");
-    params.delete("shelf");
+    const params = new URLSearchParams();
     if (input.value.trim()) params.set("q", input.value.trim());
     if (shelf) params.set("shelf", shelf);
     history.replaceState(null, "", params.size ? `?${params}` : location.pathname);
@@ -133,37 +130,7 @@
   const params = new URLSearchParams(location.search);
   if (params.get("shelf")) setShelf(params.get("shelf"));
   if (params.get("q")) input.value = params.get("q");
-  if (params.has("q") || params.has("shelf")) apply();
+  if (params.size) apply();
   else typeTasks();
 })();
 
-/** Liquid Glass controls (public/glass/, halit.org's bundle) mount over the finished buttons once the page has loaded. */
-(() => {
-  if (!document.querySelector("[data-glass-island]")) return;
-
-  /** The glass reads a `dark` class on <html> to draw itself dark, as the page's own colours follow the system. */
-  const darkScheme = matchMedia("(prefers-color-scheme: dark)");
-  const setDark = () => document.documentElement.classList.toggle("dark", darkScheme.matches);
-  setDark();
-  darkScheme.addEventListener("change", setDark);
-
-  /** WebGL2 on a real GPU; a software renderer draws the glass on the CPU at seconds per frame. `?glass=on` skips the check for screenshots. */
-  function hardwareWebGL2() {
-    if (new URLSearchParams(location.search).get("glass") === "on") return true;
-    try {
-      const gl = document.createElement("canvas").getContext("webgl2", { failIfMajorPerformanceCaveat: true });
-      if (!gl) return false;
-      const info = gl.getExtension("WEBGL_debug_renderer_info");
-      const renderer = info ? String(gl.getParameter(info.UNMASKED_RENDERER_WEBGL)) : "";
-      gl.getExtension("WEBGL_lose_context")?.loseContext();
-      return !/swiftshader|llvmpipe|softpipe|software/i.test(renderer);
-    } catch {
-      return false;
-    }
-  }
-
-  /** Without a GPU nothing is fetched and the page stays as it is. */
-  const start = () => hardwareWebGL2() && import("/glass/glass.js").catch(() => {});
-  if (document.readyState === "complete") start();
-  else window.addEventListener("load", start, { once: true });
-})();

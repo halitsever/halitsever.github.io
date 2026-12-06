@@ -324,7 +324,7 @@ ${topbar}
 <section class="intro">
 <h1>Open source products by <a href="https://www.halit.org/">Halit Sever</a>.</h1>
 <p class="intro-line">Everyday problems, turned into apps and tools you can use today.</p>
-<div class="intro-actions"><span data-glass-island="button" data-material="tinted"><a class="btn btn-primary" href="#all">Browse projects</a></span><span data-glass-island="button"><a class="btn btn-outline" href="https://github.com/${OWNER}">GitHub profile</a></span></div>
+<div class="intro-actions"><a class="btn btn-primary" href="#all">Browse projects</a><a class="btn btn-outline" href="https://github.com/${OWNER}">GitHub profile</a></div>
 <p class="intro-proof">${all.length} open source projects.</p>
 </section>
 <section class="finder" id="all" aria-labelledby="all-title">
