@@ -184,8 +184,7 @@ function head({ title, description, path }) {
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#08090a">
 <script>${INTRO}</script>
 <meta property="og:type" content="website">
 <meta property="og:title" content="${esc(title)}">
