@@ -18,7 +18,7 @@ Root GitHub Pages user site, served at `projects.halit.org` (custom domain; `hal
 ## Verify a change
 
 ```sh
-node --test test/
+node --test test/*.test.mjs
 GITHUB_TOKEN=$(gh auth token) node scripts/build.mjs
 ```
 
