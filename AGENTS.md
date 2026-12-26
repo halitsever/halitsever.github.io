@@ -11,12 +11,14 @@ Root GitHub Pages user site, served at `projects.halit.org` (custom domain; `hal
 - The index is the intro followed by the finder: one card per project, ordered by stars, filtered by search and by the shelves in `SHELVES` (read from GitHub topics). The owner removed the product tiles, so do not add a showcase back without asking. Star counts are never shown anywhere on the site, not even as a total.
 - The page uses the dark monochrome look of halit.org (DESIGN.md there): dark tokens in `:root` only, Geist from Google Fonts, 0.5rem radius (6px on buttons), 1px borders, no accent colour. Card images keep square corners.
 - `sitemap.html` lists every `<loc>` from each project sitemap. `sitemap.xml` stays plain XML: Chrome is removing XSLT, so there is no stylesheet on it.
+- `takdir-tesekkur-hesaplama/` is a page of this site, not a project: rules and lesson hours in `public/takdir-tesekkur-hesaplama/belge.js`, text in `scripts/pages/takdir.mjs`, tests in `test/`. The hours come from the MEB schedules and change per school year.
 - After each deploy, `scripts/indexnow.mjs` sends every URL from the live sitemaps to IndexNow (Bing, Yandex and others). The key file in `public/` must keep the same name as `KEY` in that script.
 - A project site's own `sitemap.xml` goes into the sitemap index when it serves a `urlset` or `sitemapindex`; otherwise its home page goes into `sitemap-pages.xml`.
 
 ## Verify a change
 
 ```sh
+node --test test/
 GITHUB_TOKEN=$(gh auth token) node scripts/build.mjs
 ```
 
