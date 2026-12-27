@@ -1,0 +1,80 @@
+/** Only what the takdir page's stylesheet does not already cover. */
+.arac [hidden] {
+  display: none !important;
+}
+
+.alanlar {
+  display: grid;
+  gap: 16px;
+}
+
+.alanlar fieldset {
+  min-width: 0;
+  border: 0;
+}
+
+.alanlar legend,
+.alanlar label {
+  margin-bottom: 6px;
+  font-size: 14px;
+  color: var(--muted-foreground);
+}
+
+.alanlar label {
+  display: block;
+}
+
+.uclu {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.uclu small {
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--muted-foreground);
+}
+
+.ara {
+  min-height: 0;
+  margin-top: 4px;
+  font-size: 14px;
+  color: var(--muted-foreground);
+}
+
+.sonuc ul b {
+  font-weight: 600;
+}
+
+.hesap .sonuc {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+
+@media (max-width: 860px) {
+  .hesap .sonuc {
+    grid-column: 1;
+    grid-row: auto;
+  }
+}
+
+.arac .yil h2 {
+  margin: 0 0 14px;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.yil .cift {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.yil output {
+  display: block;
+  margin-top: 14px;
+  font-size: 17px;
+  font-weight: 500;
+}

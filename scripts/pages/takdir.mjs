@@ -108,6 +108,7 @@ ${ornek.map((d) => `<tr><th scope="row">${d.ad}</th><td>${d.saat}</td><td>${gost
 <h2 id="donem-puani">Dönem puanı hesaplama</h2>
 <p data-kademe="ortaokul">Ortaokulda iki yazılı puanı ile katılım ve proje ortalaması toplanıp üçe bölünür. Yarım ve üstü yukarı yuvarlanır, yani 69,50 karneye 70 olarak geçer. O dönem proje yoksa kutuyu boş bırak.</p>
 <p data-kademe="lise" hidden>Lisede dersin sınav, performans ve varsa proje puanlarının hepsi toplanıp sayısına bölünür. Meslek liselerindeki uygulamalı derslerin hesabı farklıdır.</p>
+<p>Sınavından kaç alman gerektiğini görmek için <a href="/ders-notu-hesaplama/">ders notu hesaplama</a> sayfasını aç.</p>
 <div class="donem kutu">
 <div class="d-alanlar" data-kademe="ortaokul">
 <div><label for="d-sinav">İki yazılı puanı</label><input id="d-sinav" type="text" autocomplete="off" placeholder="70 85"></div>
