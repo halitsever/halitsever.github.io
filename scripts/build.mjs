@@ -1,6 +1,7 @@
 /** Builds the root user site: project index, sitemap index, robots.txt and llms.txt. */
 import { mkdir, writeFile, cp, readFile } from "node:fs/promises";
 import { PATH as TAKDIR_PATH, UPDATED as TAKDIR_UPDATED, takdirHtml } from "./pages/takdir.mjs";
+import { PATH as DERS_PATH, UPDATED as DERS_UPDATED, dersNotuHtml } from "./pages/ders-notu.mjs";
 
 const OWNER = "halitsever";
 const ORIGIN = "https://projects.halit.org";
@@ -71,6 +72,7 @@ function sitemapPages(sites) {
     { loc: `${ORIGIN}/`, lastmod: today },
     { loc: `${ORIGIN}/sitemap.html`, lastmod: today },
     { loc: `${ORIGIN}${TAKDIR_PATH}`, lastmod: TAKDIR_UPDATED },
+    { loc: `${ORIGIN}${DERS_PATH}`, lastmod: DERS_UPDATED },
   ];
   for (const s of sites.filter((s) => !s.sitemap)) urls.push({ loc: s.home, lastmod: s.pushed_at.slice(0, 10) });
   return `<?xml version="1.0" encoding="UTF-8"?>
@@ -101,6 +103,7 @@ ${sites.map((s) => line(s, s.home)).join("\n")}
 ## Pages on this site
 
 - [Takdir teşekkür hesaplama](${ORIGIN}${TAKDIR_PATH}): Turkish school certificate calculator with the 2026-2027 weekly lesson hours, for grades 5 to 12
+- [Ders notu hesaplama](${ORIGIN}${DERS_PATH}): Turkish term and year mark calculator for one lesson in middle or high school, with the mark still needed from the next exam
 
 ## Other repositories
 
@@ -231,6 +234,7 @@ ${col("Tools and guides", [
   ["PDF to UDF converter", "/uyap-pdf/"],
   ["JSON to Excel converter", "/vue3-json-to-excel/"],
   ["Takdir teşekkür hesaplama", TAKDIR_PATH],
+  ["Ders notu hesaplama", DERS_PATH],
   ["Mac screenshot shortcuts", "/shotscreen/blog/mac-screenshot-shortcuts.html"],
 ])}
 ${col("Halit Sever", [
@@ -283,7 +287,7 @@ ${topbar}
 <ol class="map">${sites.map(block).join("")}</ol>
 <section class="rest">
 <h2>Pages on this site</h2>
-<ul class="pages cols"><li><a href="${TAKDIR_PATH}" lang="tr">Takdir teşekkür hesaplama</a></li></ul>
+<ul class="pages cols"><li><a href="${TAKDIR_PATH}" lang="tr">Takdir teşekkür hesaplama</a></li><li><a href="${DERS_PATH}" lang="tr">Ders notu hesaplama</a></li></ul>
 </section>
 <section class="rest">
 <h2>Repositories without a site here</h2>
@@ -393,6 +397,7 @@ await Promise.all([
   writeFile(new URL("robots.txt", OUT), robots()),
   writeFile(new URL("llms.txt", OUT), llms(sites, others)),
   writeFile(new URL(`.${TAKDIR_PATH}index.html`, OUT), takdirHtml({ head, signature, footer: footer([...sites, ...others]), origin: ORIGIN })),
+  writeFile(new URL(`.${DERS_PATH}index.html`, OUT), dersNotuHtml({ head, signature, footer: footer([...sites, ...others]), origin: ORIGIN })),
   writeFile(new URL(".nojekyll", OUT), ""),
   writeFile(new URL("sitemap.html", OUT), sitemapHtml(sites, others)),
 ]);
