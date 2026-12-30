@@ -29,5 +29,5 @@ Check the summary line it prints, then open `_site/index.html` and read `_site/s
 
 - Conventional-commit subject lines only, in English, with no body or trailer.
 - No emoji in new text. Code comments are one short line that explains why.
-- The README follows the owner's template. Every image served from `halitsever-api.vercel.app` stays byte-for-byte.
+- The README follows the owner's template. Every image served from `halitsever-api.vercel.app` stays byte-for-byte. `assets/readme-banner.webp` replaces the template's icon and `api/repo-title` image, so don't add them back.
 - `public/og.png` is the social card, rendered at 1280x640.
