@@ -1,7 +1,5 @@
 <p align="center" class="logo-section">
-<img src="public/logo.svg" height="80" width="80" alt="hs monogram, the handwritten initials of Halit Sever"/>
-<br/>
-<img src="https://halitsever-api.vercel.app/api/repo-title?title=halitsever.github.io">
+<img src="assets/readme-banner.webp" width="100%" alt="Halit Sever Projects: open source projects at projects.halit.org"/>
 
 <p align="center">
 Root GitHub Pages site for projects.halit.org: an index of Halit Sever's open source projects, plus the sitemap index, robots.txt and llms.txt that cover every project site under this domain.<br>
