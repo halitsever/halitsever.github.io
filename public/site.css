@@ -544,7 +544,7 @@ ol {
 
 .foot-cols {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 32px;
 }
 
@@ -724,8 +724,8 @@ ol {
     gap: 24px;
   }
 
-  /* the shelf list is the longest column, so the two short ones stack beside it */
-  .foot-col:first-child {
+  /* the two short lists stack beside the guides */
+  .foot-col:nth-child(3) {
     grid-row: span 2;
   }
 

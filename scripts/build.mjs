@@ -229,13 +229,33 @@ function footer(all) {
 <div class="foot-in">
 <nav class="foot-cols" aria-label="Footer">
 ${col("Projects by shelf", [["All projects", "/#all"], ...shelves])}
-${col("Tools and guides", [
+${col("Tools", [
   ["UDF to PDF converter", "/uyap-pdf/udf-pdf-cevirme/"],
   ["PDF to UDF converter", "/uyap-pdf/"],
+  ["UDF to Word converter", "/uyap-pdf/udf-word-cevirme/"],
+  ["Word to UDF converter", "/uyap-pdf/word-udf-cevirme/"],
+  ["UDF viewer", "/uyap-pdf/udf-goruntuleyici/"],
   ["JSON to Excel converter", "/vue3-json-to-excel/"],
+  ["HTML table converter", "/vue3-json-to-excel/html-table-converter/"],
+  ["Base64 to image", "/shotsnap/blog/base64-to-image.html"],
+  ["Double click test", "/keycream/blog/double-click-test"],
+  ["Mouse DPI test", "/keycream/blog/mouse-dpi-test"],
   ["Takdir teşekkür hesaplama", TAKDIR_PATH],
   ["Ders notu hesaplama", DERS_PATH],
+])}
+${col("Guides", [
   ["Mac screenshot shortcuts", "/shotscreen/blog/mac-screenshot-shortcuts.html"],
+  ["Linux commands", "/haltos/blog/linux-commands.html"],
+  ["rsync command", "/haltos/blog/rsync-command.html"],
+  ["chown command", "/haltos/blog/chown.html"],
+  ["tmux cheat sheet", "/claudegrid/blog/tmux-cheat-sheet"],
+  ["Undo a Git commit", "/claudegrid/blog/git-undo-last-commit"],
+  ["Claude Code login", "/claude-code-vps/blog/claude-code-login"],
+  ["Cloudflare error 521", "/nest-cloudflare-turnstile/blog/cloudflare-error-521.html"],
+  ["Error 503", "/nest-cloudflare-turnstile/blog/503-error.html"],
+  ["Error 429", "/shotsnap/blog/http-429-too-many-requests.html"],
+  ["Regex special characters", "/temp-mail-plus-api/blog/regex-special-characters"],
+  ["WebP vs PNG", "/shotsnap/blog/webp-vs-png.html"],
 ])}
 ${col("Halit Sever", [
   ["halit.org", "https://www.halit.org/"],
